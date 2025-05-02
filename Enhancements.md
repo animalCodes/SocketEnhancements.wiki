@@ -1,6 +1,4 @@
-# Enhancements
-
-Enhancements are the foundation of SocketEnhancements, even sockets themselves are (internally) enhancements.
+Enhancements are the foundation of SocketEnhancements, even sockets are internally represented as enhancements.
 
 Enhancements are added to items either with the `/sea bind` command or with Enhancement Tables.
 
@@ -8,32 +6,252 @@ Enhancements are added to items either with the `/sea bind` command or with Enha
 
 Enhancement tables, if enabled. Are a feature allowing enhancements to be added to items through enchanting tables, Simply place an item with an empty socket in an enhancement table and press one of the enchant buttons. An enhancement of that rarity will be randomly chosen and applied to the item.
 
-## Enhancements list
+### Configuration
 
-<!-- Note: add what items each enhancement can be bound to. -->
+| Field                   | Default |
+| ----------------------- | ------- |
+| enabled                 | true    |
+| additive_pools          | true    |
+| randomisation_frequency | 5       |
+
+## Enhancement Gems
+
+Enhancement gems are enhancements in item form, allowing enhancements to be removed, stored, and re-added to items.
+
+They are obtained by holding an enhanced item in your mainhand, crouching, and *interacting* (default right-click) with a grindstone.
+
+### Configuration
+
+| Field     | Default       |
+| --------- | ------------- |
+| enabled   | true          |
+| block     | "GRINDSTONE"  |
+| material  | "END_CRYSTAL" |
+| flammable | false         |
+
+## Enhancements list
 
 ### Protected
 
-Protected is the OG enhancement, being the first to be implemented in both versions of the plugin. It is also very simple: It will protected enhanced items from breaking, but will be removed from the item in the process.
+(Anything damageable except elytras)
+
+Protected is the OG enhancement, being the first to be implemented in both versions of the plugin.
+
+On an item reaching 0 durability, restore it to full durability and remove enhancement.
+
+#### Configuration
+
+| Field     | Default       |
+| --------- | ------------- |
+| enabled   | true          |
 
 ### Blink
 
+(Any item without Boost that is neither an elytra nor considered an armour piece)
+
 Blink, inspired by the teleportation ability in Dishonored. Allows players to teleport to the block they are looking at. (Or somewhere nearby, if that location is considered 'unsafe')
 
-It is activated by 'use'ing (default right-click) the item, and will deduct a configurable amount of either an item (held in offhand) or experience points on use. If the cost isn't met, nothing will happen.
+On right-clicking the air while sneaking, not having blindness, meeting the cost, (see below) and holding an enhanced item in mainhand, teleport to looked at block. Or somewhere nearby if that location is considered 'unsafe'.
+
+If no 'safe' location can be found, the teleport fails and no cost is deducted.
+
+#### Configuration
+
+| Field        | Default |
+| ------------ | ------- |
+| enabled      | true    |
+| cost_type    | "EXP"   |
+| cost_amount  | 16      |
+| max_distance | 64      |
 
 ### Boost
 
-Boost was born from the frustration of constantly running out of fireworks will flying in an elytra, on use (same as blink) while gliding, it boosts the player with a configurable rocket, damaging the item and possibly the player (also configurable).
+(Any damageable, non-amour or elytra item without Blink)
+
+On right-clicking with enhanced item while gliding, 'boost' the player, damaging the item. There is a chance that the boost will damage the player.
+
+#### Configuration
+
+| Field         | Default |
+| ------------- | ------- |
+| enabled       | true    |
+| cost          | 8       |
+| duration      | 2       |
+| damage_chance | 0.15    |
 
 ### Cushioning
 
-Tired of dying from "kinetic energy"? This is the enhancement for you!
+(Any helmet)
 
-On colliding with a wall while flying with an elytra, this will reduce damage taken by a configurable amount.
+On colliding with a wall while flying with an elytra, reduce damage taken by a certain amount.
 
+#### Configuration
 
+| Field        | Default |
+| ------------ | ------- |
+| enabled      | true    |
+| damage_taken | 0.5     |
 
-***
+### Directing
 
-This page is incomplete, see the enhancements configuration file (`/SocketEnhancements/src/main/resources/enhancements.yml`) for more info.
+(Any helmet)
+
+On being struck with lightning, increase food level, saturation, and apply various potion effects to the player.
+
+#### Configuration
+
+| Field           | Default                            |
+| --------------- | ---------------------------------- |
+| enabled         | true                               |
+| food_gain       | 4                                  |
+| saturation_gain | 9.6                                |
+| effects         | List of potion effects, see below. |
+
+Effect 1:
+
+| Field     | Default                |
+| --------- | ---------------------- |
+| effect    | "minecraft:absorption" |
+| duration  | 2400                   |
+| amplifier | 1                      |
+
+Effect 2:
+
+| Field     | Default                  |
+| --------- | ------------------------ |
+| effect    | "minecraft:regeneration" |
+| duration  | 100                      |
+| amplifier | 2                        |
+
+Effect 3:
+
+| Field     | Default                     |
+| --------- | --------------------------- |
+| effect    | "minecraft:fire_resistance" |
+| duration  | 200                         |
+| amplifier | 1                           |
+
+### Explosive
+
+(Any pickaxe without Capturing)
+
+On breaking a block also break all blocks within a 1-block radius. (3*3 cube centered on mined block)
+
+Possibly requires player to be holding at least a given amount of items in their offhand.
+
+#### Configuration
+
+| Field       | Default     |
+| ----------- | ----------- |
+| enabled     | true        |
+| cost_type   | "GUNPOWDER" |
+| cost_amount | 2           |
+
+### Capturing
+
+(Any pickaxe without Explosive)
+
+Allows mob spawners to be collected, is optionally consumed on use.
+
+#### Configuration
+
+| Field      | Default |
+| ---------- | ------- |
+| enabled    | true    |
+| single_use | false   |
+
+### Scorching
+
+(Any armour piece without Frigid)
+
+Has a chance to knock back attackers and set them on fire.
+
+#### Configuration
+
+| Field      | Default |
+| ---------- | ------- |
+| enabled    | true    |
+| chance_per | 0.2     |
+| fire_ticks | 40      |
+| knockback  | 0.5     |
+
+### Lifesteal
+
+(Any sword or axe)
+
+On attacking another entity, have a chance to gain some of the damage dealt as health.
+
+#### Configuration
+
+| Field   | Default |
+| ------- | ------- |
+| enabled | true    |
+| chance  | 0.5     |
+| gain    | 0.25    |
+
+### Frigid
+
+(Any armour piece without Scorching)
+
+On being attacked, have a chance to freeze and apply mining fatigue to attacker.
+
+#### Configuration
+
+| Field      | Default |
+| ---------- | ------- |
+| enabled    | true    |
+| chance_per | 0.15    |
+| duration   | 70      |
+| amplifier  | 2       |
+
+### Withering
+
+(Any sword or axe)
+
+On attacking another entity, have a chance to apply wither to victim.
+
+#### Configuration
+
+| Field     | Default |
+| --------- | ------- |
+| enabled   | true    |
+| chance    | 0.3     |
+| duration  | 160     |
+| amplifier | 1       |
+
+### Undying
+
+(Any sword, axe, or shield)
+
+When held (in mainhand or offhand) on taking fatal damage, prevent death and apply potion effects.
+
+#### Configuration
+
+| Field           | Default                            |
+| --------------- | ---------------------------------- |
+| enabled         | true                               |
+| effects         | List of potion effects, see below. |
+
+Effect 1:
+
+| Field     | Default                  |
+| --------- | ------------------------ |
+| effect    | "minecraft:regeneration" |
+| duration  | 400                      |
+| amplifier | 2                        |
+
+Effect 2:
+
+| Field     | Default                     |
+| --------- | --------------------------- |
+| effect    | "minecraft:fire_resistance" |
+| duration  | 400                         |
+| amplifier | 1                           |
+
+Effect 3:
+
+| Field     | Default                |
+| --------- | ---------------------- |
+| effect    | "minecraft:absorption" |
+| duration  | 100                    |
+| amplifier | 1                      |
