@@ -200,20 +200,6 @@ On attacking another entity, have a chance to gain some of the damage dealt as h
 | chance  | 0.5     |
 | gain    | 0.25    |
 
-### Frigid
-(Any armour piece without Scorching)
-
-On being attacked, have a chance to freeze and apply mining fatigue to attacker.
-
-#### Configuration
-
-| Field      | Default |
-| ---------- | ------- |
-| enabled    | true    |
-| chance_per | 0.15    |
-| duration   | 70      |
-| amplifier  | 2       |
-
 ### Withering
 (Any sword or axe)
 
@@ -263,3 +249,21 @@ Effect 3:
 | effect    | "minecraft:absorption" |
 | duration  | 100                    |
 | amplifier | 1                      |
+
+## Deleted Enhancements
+
+The following Enhancements are no longer a part of SocketEnhancements.
+
+### Frigid
+(Any armour piece without Scorching)
+
+On being attacked, have a chance to freeze and apply mining fatigue to attacker.
+
+#### Configuration
+
+| Field      | Default |
+| ---------- | ------- |
+| enabled    | true    |
+| chance_per | 0.15    |
+| duration   | 70      |
+| amplifier  | 2       |
