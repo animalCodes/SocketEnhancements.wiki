@@ -8,6 +8,12 @@ Enhancement tables, if enabled. Are a feature allowing enhancements to be added 
 
 ### Configuration
 
+The `additive_pools` and `randomisation_frequency` fields change the behaviour of the "pools" from which enhancements are drawn.
+
+When a user enhances an item in an enchanting table, an enhancement is chosen from a randomised pool corresponding to the button they pressed. (I-III). If `additive_pools` is true, those pools will contain enhancements of that rarity AND any enhancements of lesser rarities, so pool 'III' will also contain enhancements of rarities I and II. Otherwise, the pools will only contain enhancements of that exact rarity.
+
+`randomisation_frequency` defines how many times a pool can be accessed before being re-randomised.
+
 | Field                   | Default |
 | ----------------------- | ------- |
 | enabled                 | true    |
@@ -18,9 +24,13 @@ Enhancement tables, if enabled. Are a feature allowing enhancements to be added 
 
 Enhancement gems are enhancements in item form, allowing enhancements to be removed, stored, and re-added to items.
 
-They are obtained by holding an enhanced item in your mainhand, crouching, and *interacting* (default right-click) with a grindstone.
+They are obtained by holding an enhanced item in your mainhand, crouching, and *interacting* with a grindstone.
 
 ### Configuration
+
+If enhancement gems are disabled, (`enabled` set to `false`), any previously-obtained gems will no longer be treated as special items, so players' will be able to place, smelt, etc. them.
+
+`block` is the Bukkit Material block type that must be interacted with. `material` is the type of item Enhancement Gems will be. Neither can be AIR.
 
 | Field     | Default       |
 | --------- | ------------- |
@@ -31,11 +41,12 @@ They are obtained by holding an enhanced item in your mainhand, crouching, and *
 
 ## Enhancements list
 
-### Protected
+Each Enhancement has configuration options, detailed below. The text contained in ()s after the Enhancement name is what items the Enhancement can be bound to.
 
+### Protected
 (Anything damageable except elytras)
 
-Protected is the OG enhancement, being the first to be implemented in both versions of the plugin.
+Protected is the OG Enhancement, being the first to be implemented in both versions of the plugin.
 
 On an item reaching 0 durability, restore it to full durability and remove enhancement.
 
@@ -46,16 +57,21 @@ On an item reaching 0 durability, restore it to full durability and remove enhan
 | enabled   | true          |
 
 ### Blink
-
 (Any item without Boost that is neither an elytra nor considered an armour piece)
 
-Blink, inspired by the teleportation ability in Dishonored. Allows players to teleport to the block they are looking at. (Or somewhere nearby, if that location is considered 'unsafe')
+Blink, inspired by the teleportation ability in Dishonored. Allows players to teleport to the block they are looking at.
 
-On right-clicking the air while sneaking, not having blindness, meeting the cost, (see below) and holding an enhanced item in mainhand, teleport to looked at block. Or somewhere nearby if that location is considered 'unsafe'.
+On interacting with the air while crouching not having blindness, meeting the cost, (see below) and holding an enhanced item in mainhand, teleport to looked at block. Or somewhere nearby if that location is considered 'unsafe'.
 
 If no 'safe' location can be found, the teleport fails and no cost is deducted.
 
 #### Configuration
+
+The `cost_type` can be a Bukkit Material, in which case at least that many items of that type must be held in the user's offhand. Or any other string. In this case, the player must have at least `cost_amount` experience points.
+
+Provided the cost is met, the items / points will be deducted when the effect is activated.
+
+`max_distance` is the maximum number of blocks that can be traversed, although the actual distance travelled may vary due to the Enhancement trying to find a "safe" location.
 
 | Field        | Default |
 | ------------ | ------- |
@@ -65,12 +81,13 @@ If no 'safe' location can be found, the teleport fails and no cost is deducted.
 | max_distance | 64      |
 
 ### Boost
-
 (Any damageable, non-amour or elytra item without Blink)
 
-On right-clicking with enhanced item while gliding, 'boost' the player, damaging the item. There is a chance that the boost will damage the player.
+On "using" an enhanced item while gliding, 'boost' the player, damaging the item. There is a chance that the boost will damage the player.
 
 #### Configuration
+
+`cost` is the number of experience points to deduct on use, duration is the firework 'duration' - higher numbers mean a bigger boost.
 
 | Field         | Default |
 | ------------- | ------- |
@@ -80,10 +97,9 @@ On right-clicking with enhanced item while gliding, 'boost' the player, damaging
 | damage_chance | 0.15    |
 
 ### Cushioning
-
 (Any helmet)
 
-On colliding with a wall while flying with an elytra, reduce damage taken by a certain amount.
+On colliding with a wall while flying with an elytra, reduce damage taken by a certain percentage.
 
 #### Configuration
 
@@ -93,7 +109,6 @@ On colliding with a wall while flying with an elytra, reduce damage taken by a c
 | damage_taken | 0.5     |
 
 ### Directing
-
 (Any helmet)
 
 On being struck with lightning, increase food level, saturation, and apply various potion effects to the player.
@@ -132,7 +147,6 @@ Effect 3:
 | amplifier | 1                           |
 
 ### Explosive
-
 (Any pickaxe without Capturing)
 
 On breaking a block also break all blocks within a 1-block radius. (3*3 cube centered on mined block)
@@ -148,7 +162,6 @@ Possibly requires player to be holding at least a given amount of items in their
 | cost_amount | 2           |
 
 ### Capturing
-
 (Any pickaxe without Explosive)
 
 Allows mob spawners to be collected, is optionally consumed on use.
@@ -161,7 +174,6 @@ Allows mob spawners to be collected, is optionally consumed on use.
 | single_use | false   |
 
 ### Scorching
-
 (Any armour piece without Frigid)
 
 Has a chance to knock back attackers and set them on fire.
@@ -176,7 +188,6 @@ Has a chance to knock back attackers and set them on fire.
 | knockback  | 0.5     |
 
 ### Lifesteal
-
 (Any sword or axe)
 
 On attacking another entity, have a chance to gain some of the damage dealt as health.
@@ -190,7 +201,6 @@ On attacking another entity, have a chance to gain some of the damage dealt as h
 | gain    | 0.25    |
 
 ### Frigid
-
 (Any armour piece without Scorching)
 
 On being attacked, have a chance to freeze and apply mining fatigue to attacker.
@@ -205,7 +215,6 @@ On being attacked, have a chance to freeze and apply mining fatigue to attacker.
 | amplifier  | 2       |
 
 ### Withering
-
 (Any sword or axe)
 
 On attacking another entity, have a chance to apply wither to victim.
@@ -220,7 +229,6 @@ On attacking another entity, have a chance to apply wither to victim.
 | amplifier | 1       |
 
 ### Undying
-
 (Any sword, axe, or shield)
 
 When held (in mainhand or offhand) on taking fatal damage, prevent death and apply potion effects.
