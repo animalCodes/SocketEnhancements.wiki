@@ -30,18 +30,23 @@ They are obtained by holding an enhanced item in your mainhand, crouching, and *
 
 If enhancement gems are disabled, (`enabled` set to `false`), any previously-obtained gems will no longer be treated as special items, so players' will be able to place, smelt, etc. them.
 
+`obtainable` is a separate flag indicating whether gems can be obtained in the first place. If you wish to disable gems but think players already have some, it is recommended that you set `enabled` to true and `obtainable` to false. This way players will still be able to use previously-obtained gems.
+
 `block` is the Bukkit Material block type that must be interacted with. `material` is the type of item Enhancement Gems will be. Neither can be AIR.
 
-| Field     | Default       |
-| --------- | ------------- |
-| enabled   | true          |
-| block     | "GRINDSTONE"  |
-| material  | "END_CRYSTAL" |
-| flammable | false         |
+| Field      | Default       |
+| ---------- | ------------- |
+| enabled    | true          |
+| obtainable | true          |
+| block      | "GRINDSTONE"  |
+| material   | "END_CRYSTAL" |
+| flammable  | false         |
 
 ## Enhancements list
 
 Each Enhancement has configuration options, detailed below. The text contained in ()s after the Enhancement name is what items the Enhancement can be bound to.
+
+Many Enhancements have percentage values, these are expressed as decimals such that "0.5" means 50%, and so on.
 
 ### Protected
 (Anything damageable except elytras)
@@ -61,7 +66,9 @@ On an item reaching 0 durability, restore it to full durability and remove enhan
 
 Blink, inspired by the teleportation ability in Dishonored. Allows players to teleport to the block they are looking at.
 
-On interacting with the air while crouching not having blindness, meeting the cost, (see below) and holding an enhanced item in mainhand, teleport to looked at block. Or somewhere nearby if that location is considered 'unsafe'.
+On interacting with the air while crouching, not having blindness, meeting the cost, (see below) and holding an enhanced item in mainhand, teleport to looked at block. Or somewhere nearby if that location is considered 'unsafe'.
+
+If the player aims at a wall, the Enhancement will either teleport them to the foot of that wall, or to it's peak (whichever is closest).
 
 If no 'safe' location can be found, the teleport fails and no cost is deducted.
 
@@ -99,14 +106,19 @@ On "using" an enhanced item while gliding, 'boost' the player, damaging the item
 ### Cushioning
 (Any helmet)
 
-On colliding with a wall while flying with an elytra, reduce damage taken by a certain percentage.
+On colliding with a wall while flying with an elytra, reduce damage taken by a certain percentage and give player a certain amount of experience points depending on how much damage was avoided.
 
 #### Configuration
+
+`damage_taken` is a multiplier for how much damage is avoided - 0.5 means take half damage, etc.
+
+`exp_gain` decides how much of the avoided damage should be given to the player as experience points - "1" means receive the same number as points (rounded down), 2 means double, etc.
 
 | Field        | Default |
 | ------------ | ------- |
 | enabled      | true    |
 | damage_taken | 0.5     |
+| exp_gain     | 1       |
 
 ### Directing
 (Any helmet)
@@ -114,6 +126,14 @@ On colliding with a wall while flying with an elytra, reduce damage taken by a c
 On being struck with lightning, increase food level, saturation, and apply various potion effects to the player.
 
 #### Configuration
+
+`effects` is a list of PotionEffects, each may have the following fields:
+- effect (Namespaced key of effect)
+- duration (Duration of effect in ticks)
+- amplifier (Potion strength)
+- ambient (Whether the effect is 'ambient')
+- has-particles (Whether the effect has particles)
+- has-icon (Whether the effect has an icon)
 
 | Field           | Default                            |
 | --------------- | ---------------------------------- |
@@ -149,11 +169,15 @@ Effect 3:
 ### Explosive
 (Any pickaxe without Capturing)
 
-On breaking a block also break all blocks within a 1-block radius. (3*3 cube centered on mined block)
+On breaking a block also break all blocks within a 1-block radius. (3*3 cube centered on mined block).
 
-Possibly requires player to be holding at least a given amount of items in their offhand.
+This should work with most region protection plugins (will not break 'claimed' blocks).
+
+Possibly costs a given item held in the player's offhand or experience points.
 
 #### Configuration
+
+`cost_type` is either a Bukkit Material key, in which case at least `cost_amount` of that item must be held in the player's offhand on use. Otherwise, `cost_amount` experience points will be taken on use.
 
 | Field       | Default     |
 | ----------- | ----------- |
@@ -164,7 +188,7 @@ Possibly requires player to be holding at least a given amount of items in their
 ### Capturing
 (Any pickaxe without Explosive)
 
-Allows mob spawners to be collected, is optionally consumed on use.
+Allows mob spawners to be collected, may be consumed on use.
 
 #### Configuration
 
@@ -174,9 +198,9 @@ Allows mob spawners to be collected, is optionally consumed on use.
 | single_use | false   |
 
 ### Scorching
-(Any armour piece without Frigid)
+(Any armour piece)
 
-Has a chance to knock back attackers and set them on fire.
+On being attacked by an entity, has a chance to knock back attacker and set them on fire. Chance of activation increases per Enhanced armour piece.
 
 #### Configuration
 
@@ -188,7 +212,7 @@ Has a chance to knock back attackers and set them on fire.
 | knockback  | 0.5     |
 
 ### Lifesteal
-(Any sword or axe)
+(Any sword, axe or spear)
 
 On attacking another entity, have a chance to gain some of the damage dealt as health.
 
@@ -201,11 +225,13 @@ On attacking another entity, have a chance to gain some of the damage dealt as h
 | gain    | 0.25    |
 
 ### Withering
-(Any sword or axe)
+(Any sword, axe or spear)
 
 On attacking another entity, have a chance to apply wither to victim.
 
 #### Configuration
+
+`duration` and `amplifier` dictate the duration (in ticks) and strength of the Wither effect, respectively.
 
 | Field     | Default |
 | --------- | ------- |
@@ -220,6 +246,8 @@ On attacking another entity, have a chance to apply wither to victim.
 When held (in mainhand or offhand) on taking fatal damage, prevent death and apply potion effects.
 
 #### Configuration
+
+See Directing section for explanation of PotionEffect fields.
 
 | Field           | Default                            |
 | --------------- | ---------------------------------- |
@@ -249,6 +277,32 @@ Effect 3:
 | effect    | "minecraft:absorption" |
 | duration  | 100                    |
 | amplifier | 1                      |
+
+### Harvesting
+(Any hoe)
+
+On interacting with a 'crop' (any "ageable" block aside from chorus flowers), harvest and replant that crop. Potentially costs experience points.
+
+Due to the fiddlyness of modifying block drops, this technically gives the user one more crop item than if they harvested it manually, as the replaced block is not deducted from the drops.
+
+#### Configuration
+
+| Field       | Default      |
+| ----------- | ------------ |
+| enabled     | true         |
+| cost_amount | 1            |
+
+### Rebound
+(Boots)
+
+On taking void or lava damage, boost wearer via a Wind Charge explosion and cancel damage. Costs experience points.
+
+### Configuration
+
+| Field       | Default |
+| ----------- | ------- |
+| enabled     | true    |
+| cost_amount | 8       |
 
 ## Deleted Enhancements
 
