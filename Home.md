@@ -4,6 +4,17 @@ SocketEnhancements is a gear enhancement plugin developed for the WanderMC minec
 
 It is highly configurable, and designed to be extendable by other plugins.
 
+## Links
+
+### Configuration
+[**Enhancements**](https://github.com/animalCodes/SocketEnhancements/wiki/Enhancements)
+<br>
+[**Sockets**](https://github.com/animalCodes/SocketEnhancements/wiki/Sockets)
+
+### API
+[**Creating an Enhancement**](https://github.com/animalCodes/SocketEnhancements/wiki/Creating-an-Enhancement)
+<br>
+
 ## History
 
 This project is actually the second iteration of SocketEnhancements. The original was developed in late 2022 mainly as a way for the developer (animal) to learn plugin development. Very little attention was paid to keeping the project organised, and as a result, it quickly become too complicated to continue work on.
