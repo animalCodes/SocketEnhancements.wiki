@@ -14,6 +14,7 @@ It is highly configurable, and designed to be extendable by other plugins.
 ### API
 [**Creating an Enhancement**](https://github.com/animalCodes/SocketEnhancements/wiki/Creating-an-Enhancement)
 <br>
+[**Adding and modifying sockets**](https://github.com/animalCodes/SocketEnhancements/wiki/Adding-and-modifying-sockets)
 
 ## History
 
