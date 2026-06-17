@@ -4,21 +4,24 @@ Enhancements are added to items either with the `/sea bind` command or with Enha
 
 ## Enhancement Tables
 
-Enhancement tables, if enabled. Are a feature allowing enhancements to be added to items through enchanting tables, Simply place an item with an empty socket in an enhancement table and press one of the enchant buttons. An enhancement of that rarity will be randomly chosen and applied to the item.
+Enhancement tables, if enabled. Are a feature allowing enhancements to be added to items through enchanting tables, Simply place an item with an empty socket in an enhancement table and press one of the enchant buttons. An enhancement of that rarity (or lower, see below) will be randomly chosen and applied to the item.
 
 ### Configuration
 
-The `additive_pools` and `randomisation_frequency` fields change the behaviour of the "pools" from which enhancements are drawn.
+the `cost_x` fields dictate how many experience levels the enhancer must have for each button. (`cost_one` is for the first button, etc)
 
-When a user enhances an item in an enchanting table, an enhancement is chosen from a randomised pool corresponding to the button they pressed. (I-III). If `additive_pools` is true, those pools will contain enhancements of that rarity AND any enhancements of lesser rarities, so pool 'III' will also contain enhancements of rarities I and II. Otherwise, the pools will only contain enhancements of that exact rarity.
+The `additive_pools` field controls the contents of the "pools" from which enhancements are drawn.
 
-`randomisation_frequency` defines how many times a pool can be accessed before being re-randomised.
+When a user enhances an item in an enchanting table, an enhancement is randomly chosen from a selection of valid enhancements, themselves drawn from the pool corresponding to the button they pressed. (I-III). If `additive_pools` is true, those pools will contain enhancements of that rarity AND any enhancements of lesser rarities, so pool 'III' will also contain enhancements of rarities I and II. Otherwise, the pools will only contain enhancements of that exact rarity.
 
-| Field                   | Default |
-| ----------------------- | ------- |
-| enabled                 | true    |
-| additive_pools          | true    |
-| randomisation_frequency | 5       |
+
+| Field          | Default |
+| -------------- | ------- |
+| enabled        | true    |
+| cost_one       | 8       |
+| cost_two       | 16      |
+| cost_three     | 32      |
+| additive_pools | true    |
 
 ## Enhancement Gems
 
@@ -297,12 +300,40 @@ Due to the fiddlyness of modifying block drops, this technically gives the user 
 
 On taking void or lava damage, boost wearer via a Wind Charge explosion and cancel damage. Costs experience points.
 
-### Configuration
+#### Configuration
 
 | Field       | Default |
 | ----------- | ------- |
 | enabled     | true    |
 | cost_amount | 8       |
+
+### Surpassing
+(Any pickaxe without Capturing)
+
+Allows Bedrock to be broken. Costs experience points, damages pickaxe, and may be consumed on use.
+
+#### Configuration
+
+| Field           | Default |
+| --------------- | ------- |
+| enabled         | true    |
+| single_use      | true    |
+| experience_cost | 32      |
+| damage_cost     | 12      |
+
+### Grapple
+(Fishing rods)
+
+Allows fishing rods to be used as grappling hooks - on reeling the hook in when it isn't attached to an entity, launch user (roughly) towards the hook.
+
+#### Configuration
+
+`cost_amount` is how much rod is damaged by on use.
+
+| Field           | Default |
+| --------------- | ------- |
+| enabled         | true    |
+| cost_amount     | 2       |
 
 ## Deleted Enhancements
 
