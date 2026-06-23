@@ -335,6 +335,18 @@ Allows fishing rods to be used as grappling hooks - on reeling the hook in when 
 | enabled         | true    |
 | cost_amount     | 2       |
 
+### Beheading
+(Axes)
+
+On killing another player, have a chance to drop their head.
+
+#### Configuration
+
+| Field   | Default |
+| ------- | ------- |
+| enabled | true    |
+| chance  | 0.4     |
+
 ## Deleted Enhancements
 
 The following Enhancements are no longer a part of SocketEnhancements.
