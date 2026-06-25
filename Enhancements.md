@@ -347,6 +347,20 @@ On killing another player, have a chance to drop their head.
 | enabled | true    |
 | chance  | 0.4     |
 
+### Soulbound
+(Any item with a socket limit)
+
+Retains enhanced items on death.
+
+Note that this enhancement is **not** enabled by default. This is due to conflicting with a "grave" plugin used on WanderMC.
+
+#### Configuration
+
+| Field       | Default |
+| ----------- | ------- |
+| enabled     | false   |
+| single_use  | false   |
+
 ## Deleted Enhancements
 
 The following Enhancements are no longer a part of SocketEnhancements.
