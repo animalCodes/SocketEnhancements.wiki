@@ -361,6 +361,31 @@ Note that this enhancement is **not** enabled by default. This is due to conflic
 | enabled     | false   |
 | single_use  | false   |
 
+### Glowing
+(Helmets)
+
+Gives wearers night vision while worn.
+
+| Field       | Default |
+| ----------- | ------- |
+| enabled     | true    |
+
+### Gain
+(Any armour)
+
+For each enhanced armour piece, slowly gain experience points.
+
+#### Configuration
+
+Every `delay` seconds, this enhancement will, for each enhanced armour piece worn by a player, try to give them `points` experience points. Assuming the `chance` roll succeeds.
+
+| Field   | Default |
+| ------- | ------- |
+| enabled | true    |
+| delay   | 8       |
+| chance  | 0.15    |
+| points  | 4       |
+
 ## Deleted Enhancements
 
 The following Enhancements are no longer a part of SocketEnhancements.
