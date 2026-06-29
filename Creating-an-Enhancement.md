@@ -1,6 +1,8 @@
-This page details how to create a custom Enhancement and register it with SocketEnhancements.
+This page details how to create a custom ActiveEnhancement and register it with SocketEnhancements.
 
-## Step 1: Load services
+A guide for PassiveEnhancements will be added soon.
+
+## Load services
 
 To create and register an Enhancement, you will need to add SocketEnhancements as a dependency and load the `EnhancementManager` and `EnhancedItemForge` services.
 
@@ -33,7 +35,7 @@ public void onEnable() {
 }
 ```
 
-## Step 2: Create the Enhancement
+## Create the Enhancement
 
 To create the Enhancement itself, you will need to create a class that implements the `ActiveEnhancement` interface.
 
@@ -112,7 +114,7 @@ The socketMessage is a TextComponent (styled text). It is highly recommended to 
 
 It is recommended to use the PaperMC `BaseTag` enum when needing to find out whether a given item is of a particular 'class' i.e. Whether it is a Pickaxe.
 
-## Step 3: Register and test your Enhancement
+## Register and test your Enhancement
 
 Registering an Enhancement simply requires calling the `EnhancementManager.register()` method with an instantiation of the class.
 
@@ -124,4 +126,4 @@ Once registered, build the plugin and test the Enhancement - EventHandler's can 
 
 ### Done!
 
-Job done, the custom Enhancement is fully functioning and will be treated identically to any core SocketEnhancements enhancement.
+Job done, the custom ActiveEnhancement is fully functioning and will be treated identically to any core SocketEnhancements enhancement.
