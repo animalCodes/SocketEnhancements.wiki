@@ -1,6 +1,4 @@
-This page details how to create a custom ActiveEnhancement and register it with SocketEnhancements.
-
-A guide for PassiveEnhancements will be added soon.
+This page details how to create custom Enhancements and register them with SocketEnhancements.
 
 ## Load services
 
@@ -37,11 +35,32 @@ public void onEnable() {
 
 ## Create the Enhancement
 
-To create the Enhancement itself, you will need to create a class that implements the `ActiveEnhancement` interface.
+To create the Enhancement itself, you will need to create a class that implements either `ActiveEnhancement` or `PassiveEnhancement`.
 
 You will also need to import `EnhancementRarity`, `EnhancedItemForge`, and `EnhancedItemForge.EnhancedItem`.
 
-This example creates an enhancement that is activated on attacking another entity. It has a 50% chance (using the 'Dice' helper) to summon lightning at the defender's position.
+### The Enhancement interface
+
+The `Enhancement` interface contains the core fields required by any Enhancement but should not be implemented directly in most cases. Its fields are as follows:
+
+| Member signature (All `public`)          | Explanation                                                                |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| `String name()`                          | The unique identifier of this enhancement, ideally in `lower_snake_case`.  |
+| `TextComponent socketMessage()`          | The Lore message displayed on items with this enhancement.                 |
+| `EnhancementRarity rarity()`             | The rarity of the Enhancement, see below.                                  |
+| `boolean isValidItem(EnhancedItem item)` | Whether this Enhancement can be bound to `item`.                           |
+
+The socketMessage is a TextComponent (styled text). The `MiniMessage` interface is recommended for creating this.
+
+`EnhancementRarity` is an enum with four fields: `I`, `II`, `III` and `IMPOSSIBLE`. These represent how hard-to-get the Enhancement is, with `IMPOSSIBLE` meaning it will be ignored by most Enhancement-adding facilities such as "Enhancement Tables".
+
+A good way to find out whether an item is of a particular 'type' is to use the PaperMC `BaseTag` enum. See examples below.
+
+### ActiveEnhancement
+
+An `ActiveEnhancement` is an Enhancement that is activated on a specific Event such as a player taking damage. It extends both Enhancement and Listener.
+
+This example creates an Enhancement that is activated on attacking another entity. It has a 50% chance (using the 'Dice' helper) to summon lightning at the defender's position.
 
 It will be limited to swords, spears and axes by checking whether the item passed to `isValidItem()` has any of the `ITEMS_SWORDS`, `ITEMS_SPEARS` OR `ITEMS_AXES` tags.
 
@@ -96,23 +115,37 @@ public class SmiteyEnhancement implements ActiveEnhancement {
 }
 ```
 
+### PassiveEnhancement
 
-### The Enhancement interface
+A `PassiveEnhancement` is an Enhancement run on a timer - say, every 5 seconds. The interface provides the `getPlayers()` default method - this returns a Collection of all currently online players.
 
-The `Enhancement` interface contains the core fields required by any Enhancement (such as ActiveEnhancements). They are as follows:
+It requires a method with the signature `public long period()`. This returns the delay, in *ticks*, between the `run()` method being called.
 
-| Member signature (All `public`)          | Explanation                                                                |
-| ---------------------------------------- | -------------------------------------------------------------------------- |
-| `String name()`                          | The unique identifier of this enhancement, ideally in `lower_snake_case`.  |
-| `TextComponent socketMessage()`          | The Lore message displayed on items with this enhancement.                 |
-| `EnhancementRarity rarity()`             | The rarity of the Enhancement, see below.                                  |
-| `boolean isValidItem(EnhancedItem item)` | Whether this Enhancement can be bound to `item`.                           |
+The following (abbreviated) example runs every 10 seconds and applies levitation to any players wearing a helmet with the Enhancement.
 
-The socketMessage is a TextComponent (styled text). It is highly recommended to use the `MiniMessage` interface for creating this.
+```
+public class BalloonEnhancement implements PassiveEnhancement {
+    private static final PotionEffect levitationEffect = new PotionEffect(
+        PotionEffectType.LEVITATION, 10, 1, false, false, false);
 
-`EnhancementRarity` is an enum with four fields: `I`, `II`, `III` and `IMPOSSIBLE`. These represent how hard-to-get the Enhancement is, with `IMPOSSIBLE` meaning it will be ignored by most Enhancement-adding facilities such as "Enhancement Tables".
+    private final EnhancedItemForge forge;
 
-It is recommended to use the PaperMC `BaseTag` enum when needing to find out whether a given item is of a particular 'class' i.e. Whether it is a Pickaxe.
+    public void run() {
+        for (Player player : getPlayers()) {
+            ItemStack helmet = player.getInventory().getHelmet();
+            if (helmet == null || helmet.isEmpty())
+                return;
+
+            if (forge.has(helmet, this))
+                player.addPotionEffect(levitationEffect);
+        }
+    }
+
+    public long period() {
+        return 200;
+    }
+}
+```
 
 ## Register and test your Enhancement
 
@@ -120,10 +153,7 @@ Registering an Enhancement simply requires calling the `EnhancementManager.regis
 
 ```
 enhancementManager.register(new SmiteyEnhancement(enhancedItemForge));
+enhancementManager.register(new BalloonEnhancement(enhancedItemForge));
 ```
 
-Once registered, build the plugin and test the Enhancement - EventHandler's can be fiddly, and it's easy to miss a key detail.
-
-### Done!
-
-Job done, the custom ActiveEnhancement is fully functioning and will be treated identically to any core SocketEnhancements enhancement.
+Job done, the custom Enhancement is fully functioning and will be treated identically to any core SocketEnhancements enhancement.
