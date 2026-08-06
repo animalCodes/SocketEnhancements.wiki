@@ -18,6 +18,7 @@ It is highly configurable, and designed to be extendable by other plugins.
 
 ### Misc.
 [**Commands**](https://github.com/animalCodes/SocketEnhancements/wiki/Commands)
+[**Adamantine Relics**](https://github.com/animalCodes/SocketEnhancements/wiki/Adamantine-Relics)
 
 ## History
 
