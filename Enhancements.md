@@ -302,10 +302,19 @@ On taking void or lava damage, boost wearer via a Wind Charge explosion and canc
 
 #### Configuration
 
-| Field       | Default |
-| ----------- | ------- |
-| enabled     | true    |
-| cost_amount | 8       |
+| Field       | Default   |
+| ----------- | --------- |
+| enabled     | true      |
+| cost_amount | 8         |
+| essence     | See below |
+
+Rebound can be a source of "Void Essence", used in crafting Adamantine Relics. Configuration is as follows.
+
+| Field       | Default    |
+| ----------- | ---------- |
+| enabled     | true       |
+| material    | SCULK_VEIN |
+| drop_chance | 0.2        |
 
 ### Surpassing
 (Any pickaxe without Capturing)
@@ -314,12 +323,21 @@ Allows Bedrock to be broken. Costs experience points, damages pickaxe, and may b
 
 #### Configuration
 
-| Field           | Default |
-| --------------- | ------- |
-| enabled         | true    |
-| single_use      | true    |
-| experience_cost | 32      |
-| damage_cost     | 12      |
+| Field           | Default   |
+| --------------- | --------- |
+| enabled         | true      |
+| single_use      | true      |
+| experience_cost | 32        |
+| damage_cost     | 12        |
+| fragments       | See below |
+
+If enabled, Surpassing may drop "Bedrock Fragments" when bedrock is broken, these are used in crafting Adamantine Relics.
+
+| Field       | Default    |
+| ----------- | ---------- |
+| enabled     | true       |
+| material    | ECHO_SHARD |
+| drop_chance | 0.6        |
 
 ### Grapple
 (Fishing rods)
