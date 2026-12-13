@@ -86,7 +86,7 @@ Every item has a "socket limit", the maximum amount of sockets which can be adde
 
 ## Orbs of Binding
 
-Orbs of Binding are the primary method of adding sockets to items. Once crafted, place an item in a crafting table and add the desired number of orbs. By default, if adding that many orbs would push the item over its socket limit, they won't be applied. But this can be changed by increasing the `bonus_sockets` field.
+Orbs of Binding are the primary method of adding sockets to items. Once crafted, place an item in a crafting table and add the desired number of orbs. By default, if adding that many orbs would push the item over its socket limit, they won't be applied. (Assuming the item has a socket limit of at least 1) But this can be changed by increasing the `bonus_sockets` field.
 
 Whether orbs can be obtained, their item type, the ingredients used to craft them, and whether they can be destroyed in fire/lava are configurable.
 
