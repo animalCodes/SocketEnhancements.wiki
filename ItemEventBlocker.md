@@ -26,3 +26,17 @@ BlockableAction is an enum listing various 'actions' (such as the item being pla
 The exact list will continue to expand as new features are added to Minecraft, so rather that explicitly listing out every action you intend to be blocked, it is highly recommended to use the `getValidActions(Material)` static method. This returns a list of ALL actions that can be performed with the given Material.
 
 Note that the default EventPriority of LOWEST generally means that an item can be stopped from being used in a standard recipe, but still be used in a custom one.
+
+## Example
+
+The following shortened example prevents any item with lore from being used as fuel in a furnace, smoker, etc.
+
+```
+private ItemEventBlocker fuelBlocker;
+
+public void onEnable() {
+    this.fuelBlocker = new ItemEventBlocker(this, item -> {
+        return item.hasItemMeta() && item.getItemMeta().hasLore();
+    }, BlockableAction.BURN);
+}
+```
